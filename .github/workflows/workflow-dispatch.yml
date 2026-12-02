@@ -16,6 +16,7 @@ jobs:
     steps:
     - name: Documentation
       run: |
+           echo running from branch
            echo secret: [$MY_SECRET] [${{ secrets.AUTO_PR_APPROVAL_BY_KEYMAN_STATUS }}]
            echo owner: [${{ github.event.pull_request.head.repo.owner.login }}]
            echo gh pr review --repo ${{github.repository}} --approve ${{github.event.pull_request.number}}
