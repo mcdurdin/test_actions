@@ -1,0 +1,21 @@
+#
+# Automatically approves and queues for merge any pull requests with a branch
+# name starting with auto/, that are opened by keyman-server. This action is
+# used to merge product help documentation from keymanapp/keyman and also for
+# keyboard documentation PRs.
+#
+name: test workflow-dispatch
+
+on: workflow_dispatch
+
+jobs:
+  auto-approve:
+    runs-on: ubuntu-latest
+    env:
+      MY_SECRET: ${{ secrets.AUTO_PR_APPROVAL_BY_KEYMAN_STATUS }}
+    steps:
+    - name: Documentation
+      run: |
+           echo secret: [$MY_SECRET] [${{ secrets.AUTO_PR_APPROVAL_BY_KEYMAN_STATUS }}]
+           echo owner: [${{ github.event.pull_request.head.repo.owner.login }}]
+           echo gh pr review --repo ${{github.repository}} --approve ${{github.event.pull_request.number}}
