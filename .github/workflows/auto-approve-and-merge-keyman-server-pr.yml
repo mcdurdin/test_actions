@@ -18,6 +18,7 @@ jobs:
     steps:
     - name: Approve pull request
       run: |
+           echo running in fork!
            echo owner: [${{ github.event.pull_request.head.repo.owner.login }}]
            echo gh pr review --repo ${{github.repository}} --approve ${{github.event.pull_request.number}}
     - name: Enable auto-merge
