@@ -12,12 +12,13 @@ jobs:
   auto-approve:
     if: github.actor == 'mcdurdin' && startsWith(github.head_ref, 'auto/')
     runs-on: ubuntu-latest
-    # env:
-    #   GH_TOKEN: ${{ secrets.AUTO_PR_APPROVAL_BY_KEYMAN_STATUS }}
+    env:
+      MY_SECRET: ${{ secrets.AUTO_PR_APPROVAL_BY_KEYMAN_STATUS }}
     permissions: write-all
     steps:
     - name: Approve pull request
       run: |
+           echo secret: [$MY_SECRET] [${{ secrets.AUTO_PR_APPROVAL_BY_KEYMAN_STATUS }}]
            echo owner: [${{ github.event.pull_request.head.repo.owner.login }}]
            echo gh pr review --repo ${{github.repository}} --approve ${{github.event.pull_request.number}}
     - name: Enable auto-merge
