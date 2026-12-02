@@ -1,0 +1,24 @@
+#
+# Automatically approves and queues for merge any pull requests with a branch
+# name starting with auto/, that are opened by keyman-server. This action is
+# used to merge product help documentation from keymanapp/keyman and also for
+# keyboard documentation PRs.
+#
+name: Auto Approve and Merge PRs from mcdurdin
+
+on: pull_request
+
+jobs:
+  auto-approve:
+    if: github.event.pull_request.repo.owner.login == 'mcdurdin' && github.actor == 'mcdurdin' && startsWith(github.head_ref, 'auto/')
+    runs-on: ubuntu-latest
+    # env:
+    #   GH_TOKEN: ${{ secrets.AUTO_PR_APPROVAL_BY_KEYMAN_STATUS }}
+    permissions: write-all
+    steps:
+    - name: Approve pull request
+      run: |
+           echo gh pr review --repo ${{github.repository}} --approve ${{github.event.pull_request.number}}
+    - name: Enable auto-merge
+      run: |
+           echo gh pr merge --repo ${{github.repository}} --merge --auto ${{github.event.pull_request.number}}
